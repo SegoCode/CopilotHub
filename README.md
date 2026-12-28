@@ -50,7 +50,6 @@ pnpm deploy
 ```
 
 > [!NOTE]
-> Live site: [https://copilot-hub.segocode.workers.dev/](https://copilot-hub.segocode.workers.dev/) · Combined RSS: [https://copilot-hub.segocode.workers.dev/api/news.xml](https://copilot-hub.segocode.workers.dev/api/news.xml)
 > See [docs/maintenance.md](docs/maintenance.md) for caching lifetimes, recovery behavior, and troubleshooting details.
 
 ---
