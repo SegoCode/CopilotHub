@@ -6,7 +6,7 @@
   <a href="#about">About</a> •
   <a href="#features">Features</a> •
   <a href="#quick-start--information">Quick Start & Information</a> •
-  <a href="#download">Download</a> 
+  <a href="#download">Download</a>
 </p>
 
 ## About
@@ -14,62 +14,49 @@
 [![Repository size](https://img.shields.io/github/repo-size/SegoCode/CopilotHub?style=flat-square&label=repo%20size)](https://github.com/SegoCode/CopilotHub)
 [![Commit activity per year](https://img.shields.io/github/commit-activity/y/SegoCode/CopilotHub?style=flat-square&label=commits)](https://github.com/SegoCode/CopilotHub/graphs/commit-activity)
 [![GitHub downloads](https://img.shields.io/github/downloads/SegoCode/CopilotHub/total?style=flat-square&label=downloads)](https://github.com/SegoCode/CopilotHub/releases)
-[![AI: Mostly Human](https://img.shields.io/badge/AI-Mostly%20Human-007ec6?style=flat-square)](https://github.com/SegoCode/CopilotHub)
-[![AI: Lightly Assisted](https://img.shields.io/badge/AI-Lightly%20Assisted-007ec6?style=flat-square)](https://github.com/SegoCode/CopilotHub)
-[![AI: Highly assisted](https://img.shields.io/badge/AI-Highly%20Assisted-007ec6?style=flat-square)](https://github.com/SegoCode/CopilotHub)
-[![AI: Vibe Coding](https://img.shields.io/badge/AI-Vibe%20Coding-007ec6?style=flat-square)](https://github.com/SegoCode/CopilotHub)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm%20Noncommercial-blue?style=flat-square)](https://github.com/SegoCode/CopilotHub/blob/main/LICENSE)
 [![Bitcoin BTC](https://img.shields.io/badge/buy_me_a_coffee-BTC-F7931A?style=flat-square&logo=bitcoin&logoColor=white)](https://github.com/SegoCode/SegoCode/discussions/2)
 
-
-This section should provide a concise introduction to the application, explaining its primary function and the problem it addresses. 
+CopilotHub is a Cloudflare Workers web app that brings together GitHub Copilot model pricing, LMArena WebDev Elo ratings, the Harness Leaderboard, and an aggregated AI lab news feed (with a combined RSS endpoint) in one resilient dashboard.
 
 ## Features
 
-- Feature 1: Describe the first key feature of the app. Explain how it benefits the user or improves upon existing solutions.
-
-- Feature 2: Describe the second key feature, focusing on its functionality and any integration capabilities with other tools or platforms.
-
-- Feature 3: Outline a third feature, detailing its use case and any user-driven components or customization options.
-
-- Add more features as needed...
+- **Model pricing & prompt calculator**: Parses GitHub's official Copilot billing Markdown live, supports USD and AI credits, promotional offer expiry detection, tier matching, and custom input/output prompt cost estimation.
+- **Arena WebDev & Harness Leaderboard**: Matches models against LMArena WebDev Elo scores and displays agent harness solve rates, trial costs, and benchmark filters.
+- **AI lab news & combined RSS**: Aggregates OpenAI, Anthropic, Google, and xAI updates from RSS, Atom, and public news pages, exposed in-app and at `/api/news.xml`.
+- **Resilient caching & diagnostics**: Independent per-source Worker cache (1h TTL, 7-day stale retention), browser storage fallback, built-in pricing snapshot, and an in-page Data status report.
 
 ## Quick Start & Information
 
-Provide a simple, step-by-step guide on how to set up and start using the application.
+Run locally from `code/` using Node.js 26 and `pnpm`:
 
-> [!NOTE]  
-> Highlights information that users should take into account, even when skimming.
-
-> [!TIP]
-> Optional information to help a user be more successful.
-
-> [!IMPORTANT]  
-> Crucial information necessary for users to succeed.
-
-> [!WARNING]  
-> Critical content demanding immediate user attention due to potential risks.
-
-> [!CAUTION]
-> Negative potential consequences of an action.
-
-### Available Parameters
-
-Example 1
 ```shell
-example.exe -help
+cd code
+pnpm dev
 ```
-*Describes what happens when the help command is executed.*
 
-Example 2
+Run the offline test suite:
+
 ```shell
-example.exe -done
+cd code
+pnpm test
 ```
-*Explains the outcome when the done command is used.*
+
+Validate or deploy the Cloudflare Worker bundle:
+
+```shell
+cd code
+pnpm deploy:dry-run
+pnpm deploy
+```
+
+> [!NOTE]
+> See [docs/maintenance.md](docs/maintenance.md) for caching lifetimes, recovery behavior, and troubleshooting details.
 
 ## Download
 
-Provide a direct link to where users can download the application
+Live deployment: [https://copilot-hub.segocode.workers.dev/](https://copilot-hub.segocode.workers.dev/)
+Combined RSS feed: [https://copilot-hub.segocode.workers.dev/api/news.xml](https://copilot-hub.segocode.workers.dev/api/news.xml)
 
 ---
 <p align="center"><a href="https://github.com/SegoCode/CopilotHub/graphs/contributors">

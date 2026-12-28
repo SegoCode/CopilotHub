@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Copilot Hub</title>
+  <link rel="icon" href="assets/githubcopilot.svg">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/main.css">
+  <script>
+    try { if (localStorage.getItem('copilot-hub:theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+  </script>
+  <script type="module" src="js/app.js"></script>
+  <link rel="alternate" type="application/rss+xml" title="Copilot Hub" href="/api/news.xml">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="news-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h3m4 0h3M7 16h3m4 0h3"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10A8 8 0 1 0 19 16M20 4v6h-6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.1"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24">  <circle cx="12" cy="12" r="4" />  <path d="M12 2v2" />  <path d="M12 20v2" />  <path d="m4.93 4.93 1.41 1.41" />  <path d="m17.66 17.66 1.41 1.41" />  <path d="M2 12h2" />  <path d="M20 12h2" />  <path d="m6.34 17.66-1.41 1.41" />  <path d="m19.07 4.93-1.41 1.41" /></symbol>
+    <symbol id="moon" viewBox="0 0 24 24">  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+    <symbol id="trophy" viewBox="0 0 24 24">  <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />  <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />  <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />  <path d="M4 22h16" />  <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />  <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol>
+    <symbol id="coins" viewBox="0 0 24 24">  <path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" />  <path d="M15 6h1v4" />  <path d="m6.134 14.768.866-.5 2 3.464" />  <circle cx="16" cy="8" r="6" /></symbol>
+    <symbol id="external" viewBox="0 0 24 24">  <path d="M7 7h10v10" />  <path d="M7 17 17 7" /></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24">  <path d="M10 5H3" />  <path d="M12 19H3" />  <path d="M14 3v4" />  <path d="M16 17v4" />  <path d="M21 12h-9" />  <path d="M21 19h-5" />  <path d="M21 5h-7" />  <path d="M8 10v4" />  <path d="M8 12H3" /></symbol>
+    <symbol id="search" viewBox="0 0 24 24">  <path d="m21 21-4.34-4.34" />  <circle cx="11" cy="11" r="8" /></symbol>
+    <symbol id="layers" viewBox="0 0 24 24">  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+    <symbol id="grid" viewBox="0 0 24 24">  <path d="M12 3v18" />  <path d="M3 12h18" />  <rect x="3" y="3" width="18" height="18" rx="2" /></symbol>
+    <symbol id="down" viewBox="0 0 24 24">  <path d="m6 9 6 6 6-6" /></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">  <path d="M12 5v14" />  <path d="m19 12-7 7-7-7" /></symbol>
+    <symbol id="sort" viewBox="0 0 24 24">  <path d="m7 15 5 5 5-5" />  <path d="m7 9 5-5 5 5" /></symbol>
+    <symbol id="close" viewBox="0 0 24 24">  <path d="M18 6 6 18" />  <path d="m6 6 12 12" /></symbol>
+  </svg>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><img class="mono-logo" src="assets/githubcopilot.svg" width="33" height="33" alt="">Copilot Hub</div>
+      <nav class="sections">
+        <a href="#models" aria-current="location">Models</a>
+        <a href="#harness">Harness</a>
+        <a href="#news">News</a>
+      </nav>
+      <div class="tools">
+        <button id="status" data-dialog="sources" title="Data status" aria-label="Data status"><i></i><span></span></button>
+        <button id="theme" title="Switch theme" aria-label="Switch theme"><svg aria-hidden="true"><use href="#sun"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="hero" id="models">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <h1>Models and pricing</h1>
+        <p>Compare the performance and cost of GitHub Copilot models.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <noscript>Enable JavaScript to compare GitHub Copilot models.</noscript>
+      <div class="boards" data-mobile="elo">
+        <div class="tabs switch">
+          <button data-tab="elo" aria-pressed="true">Performance</button>
+          <button data-tab="cost" aria-pressed="false">Cost</button>
+        </div>
+        <section class="card performance">
+          <div class="card-head">
+            <h2><svg aria-hidden="true"><use href="#trophy"/></svg><span>Best performance</span></h2>
+            <a href="https://arena.ai/leaderboard/code/webdev" target="_blank" rel="noopener" title="Arena WebDev · Best variant of each model">WebDev Elo <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+          <ol id="elo-board"></ol>
+        </section>
+        <section class="card cheapest">
+          <div class="card-head">
+            <h2><svg aria-hidden="true"><use href="#coins"/></svg><span>Lowest cost per prompt</span></h2>
+            <button data-dialog="prompt-dialog" title="Cost per prompt" aria-label="Cost per prompt"><span id="prompt-label"></span><svg aria-hidden="true"><use href="#sliders"/></svg></button>
+          </div>
+          <ol id="cost-board"></ol>
+        </section>
+      </div>
+      <section class="hub-section catalog" aria-labelledby="m-title">
+        <div class="toolbar section-heading">
+          <h2 id="m-title"><span>Models</span> <span id="count" class="counter" aria-live="polite"></span></h2>
+          <div class="search control">
+            <svg aria-hidden="true"><use href="#search"/></svg>
+            <input id="q" autocomplete="off" spellcheck="false" placeholder="Search models…" aria-label="Search models">
+            <button hidden id="clear" title="Clear search" aria-label="Clear search"><svg aria-hidden="true"><use href="#close"/></svg></button>
+          </div>
+          <label class="control filter"><svg aria-hidden="true"><use href="#layers"/></svg><span></span><svg aria-hidden="true"><use href="#down"/></svg><select id="provider" title="Provider" aria-label="Provider"></select></label>
+          <label class="control filter"><svg aria-hidden="true"><use href="#grid"/></svg><span></span><svg aria-hidden="true"><use href="#down"/></svg><select id="category" title="Category" aria-label="Category"></select></label>
+          <div class="switch units" title="Switch units">
+            <button data-unit="usd">USD</button><button data-unit="cr">Credits</button>
+          </div>
+          <label class="control mobile-sort"><svg aria-hidden="true"><use href="#sort"/></svg><span></span><select id="order" title="Sort by" aria-label="Sort by"></select></label>
+        </div>
+        <p class="hub-caption">Prices per million tokens and estimated cost per prompt.</p>
+        <div class="table-box">
+          <table aria-labelledby="m-title">
+            <thead><tr>
+              <th><button data-sort="name"></button></th>
+              <th><button data-sort="cat"></button></th>
+              <th><button data-sort="input"></button></th>
+              <th><button data-sort="cached"></button></th>
+              <th><button data-sort="write"></button></th>
+              <th><button data-sort="output"></button></th>
+              <th><button data-sort="elo" title="Arena WebDev · Best variant of each model"></button></th>
+              <th><button data-sort="cost"></button></th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div id="empty" hidden>
+            <p>No models match these filters.</p>
+            <button data-reset>Clear filters</button>
+          </div>
+        </div>
+        <div class="table-footer">
+          <button data-dialog="model-info" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#info"/></svg><span>How it works</span></button>
+          <button class="more" id="model-more" aria-controls="rows" hidden></button>
+          <a href="https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing" target="_blank" rel="noopener">GitHub Docs <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </section>
+      <section id="harness" class="hub-section" aria-labelledby="h-title">
+        <div class="section-heading">
+          <h2 id="h-title">Harness <span id="h-count" class="counter" aria-live="polite"></span></h2>
+          <div class="hub-controls">
+            <label class="control hub-filter"><svg><use href="#layers"/></svg><span></span><svg><use href="#down"/></svg><select id="h-model" title="Filter by model" aria-label="Filter by model"></select></label>
+            <label class="control hub-filter"><svg><use href="#grid"/></svg><span></span><svg><use href="#down"/></svg><select id="h-test" title="Filter by benchmark" aria-label="Filter by benchmark"></select></label>
+            <label class="control hub-filter h-order"><svg><use href="#sort"/></svg><span></span><svg><use href="#down"/></svg><select id="h-order" title="Sort by" aria-label="Sort by"></select></label>
+          </div>
+        </div>
+        <p class="hub-caption">Coding agents ranked by the percentage of tasks solved. Higher is better.</p>
+        <div class="hub-state" id="h-state" role="status"></div>
+        <div class="table-box" id="h-box" hidden>
+          <table aria-labelledby="h-title">
+            <thead><tr>
+              <th title="Rank by solve rate">#</th>
+              <th><button data-h-sort="name"></button></th>
+              <th>Version</th>
+              <th><button data-h-sort="scored"></button></th>
+              <th><button data-h-sort="trial"></button></th>
+              <th><button data-h-sort="rate"></button></th>
+            </tr></thead>
+            <tbody id="h-rows"></tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <button data-dialog="h-info" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#info"/></svg><span>How it works</span></button>
+          <button class="more" id="h-more" aria-controls="h-rows" hidden></button>
+          <a href="https://huggingface.co/spaces/harness-hub/harness-leaderboard" target="_blank" rel="noopener">Hugging Face <svg><use href="#external"/></svg></a>
+        </div>
+      </section>
+      <section id="news" class="hub-section" aria-labelledby="news-title">
+        <div class="section-heading">
+          <h2 id="news-title"><span>AI news</span> <span id="n-count" class="counter" aria-live="polite"></span></h2>
+          <div class="hub-controls">
+            <div id="n-lab" role="group" aria-label="Filter news by lab"></div>
+          </div>
+        </div>
+        <p class="hub-caption">Official updates from AI labs, newest first.</p>
+        <div class="hub-state" id="n-state" role="status"></div>
+        <div class="table-box" id="n-box" hidden>
+          <div class="news-cols"><span>Lab</span><span>Headline</span><span>Published</span></div>
+          <div id="news-list"></div>
+        </div>
+        <div class="table-footer">
+          <button data-dialog="n-info" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#info"/></svg><span>How it works</span></button>
+          <button class="more" id="n-more" aria-controls="news-list" hidden></button>
+          <a class="feed" href="/api/news.xml" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="model-info" class="method" aria-labelledby="model-help">
+    <h2 id="model-help">Model pricing and scores</h2>
+    <p>GitHub lists prices per million tokens. The prompt estimate adds input and output costs without caching. The multiplier compares each model with the cheapest one matching your filters.</p>
+    <p>WebDev Elo shows the best matching variant on Arena. Colors use the full model catalog, so filtering keeps the scale consistent.</p>
+    <div class="legend"><span>Lower cost · Higher Elo</span><i></i><span>Higher cost · Lower Elo</span></div>
+    <button class="edit-prompt" data-dialog="prompt-dialog">Adjust prompt tokens</button>
+    <button data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </dialog>
+  <dialog id="h-info" class="method" aria-labelledby="h-help">
+    <h2 id="h-help">Harness ranking</h2>
+    <p>Harness Leaderboard reports the share of tasks solved by each coding agent. The overall score uses the benchmark’s published average. Filter by model or benchmark to compare agents under the same conditions.</p>
+    <p>Higher solve rates rank first. Equal scores share a rank. Partial results appear below the ranked agents. Cost per trial is shown in USD for context and has no effect on rank.</p>
+    <p id="h-date"></p>
+    <button data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </dialog>
+  <dialog id="n-info" class="method" aria-labelledby="n-help">
+    <h2 id="n-help">How news is collected</h2>
+    <p>Copilot Hub checks official feeds and news pages hourly. It combines duplicate links and sorts articles by their original publication dates.</p>
+    <p>Select a lab to filter the list. Open a headline to read the original article or subscribe to the combined RSS feed for all labs.</p>
+    <button data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </dialog>
+  <dialog id="sources" aria-labelledby="sources-title">
+    <div class="diag-head">
+      <span class="diag-symbol"><svg aria-hidden="true"><use href="#pulse"/></svg></span>
+      <div><h2 id="sources-title">Data status</h2><div id="health" role="status"></div></div>
+      <button data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="diag-body">
+      <div class="diag-columns"><span>Source</span><span>Delivery</span><span>Last update</span></div>
+      <div id="source-list"></div>
+    </div>
+    <div class="diag-foot">
+      <span id="next-check"></span>
+      <button id="copy-report"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy report</span></button>
+      <button id="check-now"><svg aria-hidden="true"><use href="#refresh"/></svg>Check now</button>
+    </div>
+    <textarea hidden readonly id="report-text" aria-label="Diagnostic report"></textarea>
+  </dialog>
+  <dialog id="prompt-dialog" aria-labelledby="prompt-title">
+    <h2 id="prompt-title">Cost per prompt</h2>
+    <form id="prompt-form">
+      <div class="tokens">
+        <label><span>Input tokens</span><input name="inp" type="number" required min="1" max="1000000"></label>
+        <label><span>Output tokens</span><input name="out" type="number" required min="0" max="1000000"></label>
+      </div>
+      <p>The estimate adds input and output costs without caching. The pricing tier is based on the number of input tokens.</p>
+      <p id="credit"></p>
+      <div class="actions"><button type="button" id="default-prompt">Reset</button><button class="primary">Apply</button></div>
+    </form>
+    <button data-close aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </dialog>
+  <div id="offer-info" role="tooltip" hidden></div>
+  <dialog id="splash" aria-labelledby="loading-title">
+    <canvas aria-hidden="true"></canvas>
+    <div class="loading">
+      <img class="mono-logo" src="assets/githubcopilot.svg" width="50" height="50" alt="">
+      <h2 id="loading-title">Copilot Hub</h2>
+      <p>Updating prices and WebDev Elo…</p>
+      <progress max="2" value="0"></progress>
+      <button data-close>View available data</button>
+    </div>
+  </dialog>
+  <!-- copia del markdown del doc: último recurso si no hay red ni cache. Pasa por el mismo parser que la versión live. -->
+  <script type="text/markdown" id="snapshot" data-date="2026-09-30">
+# Models and pricing for GitHub Copilot
+
+See per-token pricing for the models available in GitHub Copilot and reference rates for additional usage across plans.
+
+## How model pricing works
+
+When you use Copilot, the interaction consumes tokens: input tokens (what's sent to the model), output tokens (what the model generates), and cached tokens (context the model reuses or stores). Each token is priced based on the model used, and the total is converted into AI credits, where 1 AI credit = $0.01 USD.
+
+The cost of an interaction depends on two things: the model and the number of tokens consumed.
+
+How Copilot usage is tracked and billed depends on your plan type:
+
+* Individual plans (Copilot Free, Copilot Pro, Copilot Pro+, and Copilot Max) include GitHub AI Credits allowances that vary by plan. For details, see [Usage-based billing for individuals](/en/copilot/concepts/billing-and-usage/individuals/billing).
+* Copilot Business and Copilot Enterprise include per-user GitHub AI Credits allowances that are pooled at the billing entity level. For details, see [Usage-based billing for organizations and enterprises](/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing).
+
+When usage exceeds the included allowances for any Copilot plan, additional usage is billed in GitHub AI Credits at the per-token rates shown in the pricing tables below (1 AI credit = $0.01 USD).
+
+> \[!NOTE] The option to purchase additional AI credits is not available if you subscribe, or have subscribed, to a Copilot plan through GitHub Mobile on iOS or Android.
+
+## Pricing tables
+
+All prices are **per 1 million tokens**.
+
+### OpenAI
+
+> \[!NOTE] Models with a **Long context** tier, offer extended capabilities and longer context windows. See [Supported AI models in GitHub Copilot](/en/copilot/reference/ai-models/supported-models#models-with-extended-capabilities)
+
+GPT-5.6 Sol, GPT-5.6 Terra, GPT-5.6 Luna, GPT-6 Astra, GPT-6 Luna, GPT-6 Sol, and GPT-6.1 Sol include a cache write cost in addition to cached input. Earlier OpenAI models have no cache write cost.
+
+| Model         | Release status | Category    | Tier         | Threshold (input tokens) |  Input | Cached input |    Cache write | Output |
+| ------------- | -------------- | ----------- | ------------ | ------------------------ | -----: | -----------: | -------------: | -----: |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-5 mini    | GA             | Lightweight | Default      | Not applicable           |  $0.25 |       $0.025 | Not applicable |  $2.00 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-5.3-Codex | GA             | Powerful    | Default      | Not applicable           |  $1.75 |       $0.175 | Not applicable | $14.00 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-5.4       | GA             | Versatile   | Default      | ≤ 272K                   |  $2.50 |        $0.25 | Not applicable | $15.00 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-5.4       | GA             | Versatile   | Long context | > 272K                   |  $5.00 |        $0.50 | Not applicable | $22.50 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-5.4 mini  | GA             | Lightweight | Default      | Not applicable           |  $0.75 |       $0.075 | Not applicable |  $4.50 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-5.4 nano  | GA             | Lightweight | Default      | Not applicable           |  $0.20 |        $0.02 | Not applicable |  $1.25 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-5.5       | GA             | Powerful    | Default      | ≤ 272K                   |  $5.00 |        $0.50 | Not applicable | $30.00 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-5.5       | GA             | Powerful    | Long context | > 272K                   | $10.00 |        $1.00 | Not applicable | $45.00 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-5.6 Luna  | GA             | Lightweight | Default      | ≤ 200K                   |  $0.20 |        $0.02 |          $0.25 |  $1.20 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-5.6 Luna  | GA             | Lightweight | Long context | > 200K                   |  $0.40 |        $0.04 |          $0.50 |  $1.80 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-5.6 Sol   | GA             | Powerful    | Default      | ≤ 272K                   |  $4.00 |        $0.40 |          $5.00 | $20.00 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-5.6 Sol   | GA             | Powerful    | Long context | > 272K                   |  $8.00 |        $0.80 |         $10.00 | $30.00 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-5.6 Terra | GA             | Versatile   | Default      | ≤ 272K                   |  $2.00 |        $0.20 |          $2.50 | $12.00 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-5.6 Terra | GA             | Versatile   | Long context | > 272K                   |  $4.00 |        $0.40 |          $5.00 | $18.00 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-6 Astra   | GA             | Powerful    | Default      | ≤ 272K                   | $10.00 |        $1.00 |         $12.50 | $50.00 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-6 Astra   | GA             | Powerful    | Long context | > 272K                   | $20.00 |        $2.00 |         $25.00 | $75.00 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-6 Luna    | GA             | Lightweight | Default      | ≤ 272K                   |  $0.10 |        $0.01 |         $0.125 |  $0.50 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-6 Luna    | GA             | Lightweight | Long context | > 272K                   |  $0.20 |        $0.02 |          $0.25 |  $0.75 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-6 Sol     | GA             | Powerful    | Default      | ≤ 272K                   |  $2.00 |        $0.20 |          $2.50 | $10.00 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-6 Sol     | GA             | Powerful    | Long context | > 272K                   |  $4.00 |        $0.40 |          $5.00 | $15.00 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-6.1 Sol   | GA             | Powerful    | Default      | ≤ 272K                   |  $2.00 |        $0.10 |          $2.50 | $10.00 |
+|               |                |             |              |                          |        |              |                |        |
+| GPT-6.1 Sol   | GA             | Powerful    | Long context | > 272K                   |  $4.00 |        $0.20 |          $5.00 | $15.00 |
+|               |                |             |              |                          |        |              |                |        |
+
+### Anthropic
+
+Anthropic models include a cache write cost in addition to cached input.
+
+| Model                                 | Release status | Category  |  Input | Cached input | Cache write | Output |
+| ------------------------------------- | -------------- | --------- | -----: | -----------: | ----------: | -----: |
+|                                       |                |           |        |              |             |        |
+| Claude Haiku 4.5                      | GA             | Versatile |  $1.00 |        $0.10 |       $1.25 |  $5.00 |
+|                                       |                |           |        |              |             |        |
+| Claude Sonnet 4                       | GA             | Versatile |  $3.00 |        $0.30 |       $3.75 | $15.00 |
+|                                       |                |           |        |              |             |        |
+| Claude Sonnet 4.6                     | GA             | Versatile |  $3.00 |        $0.30 |       $3.75 | $15.00 |
+|                                       |                |           |        |              |             |        |
+| Claude Opus 4.7                       | GA             | Powerful  |  $5.00 |        $0.50 |       $6.25 | $25.00 |
+|                                       |                |           |        |              |             |        |
+| Claude Opus 4.8                       | GA             | Powerful  |  $5.00 |        $0.50 |       $6.25 | $25.00 |
+|                                       |                |           |        |              |             |        |
+| Claude Opus 5                         | GA             | Powerful  |  $5.00 |        $0.50 |       $6.25 | $25.00 |
+|                                       |                |           |        |              |             |        |
+| Claude Opus 5.5                       | GA             | Powerful  |  $4.00 |        $0.20 |       $5.00 | $20.00 |
+|                                       |                |           |        |              |             |        |
+| Claude Sonnet 5                       | GA             | Versatile |  $2.00 |        $0.20 |       $2.50 | $10.00 |
+|                                       |                |           |        |              |             |        |
+| Claude Sonnet 5.5                     | GA             | Versatile |  $2.00 |        $0.20 |       $2.50 | $10.00 |
+|                                       |                |           |        |              |             |        |
+| Claude Opus 4.8 (fast mode) (preview) | GA             | Powerful  | $10.00 |        $1.00 |      $12.50 | $50.00 |
+|                                       |                |           |        |              |             |        |
+| Claude Fable 5                        | GA             | Powerful  | $10.00 |        $1.00 |      $12.50 | $50.00 |
+|                                       |                |           |        |              |             |        |
+| Claude Fable 5.1                      | GA             | Powerful  | $10.00 |        $0.25 |      $12.50 | $50.00 |
+|                                       |                |           |        |              |             |        |
+
+### Google
+
+> \[!NOTE] Models with a **Long context** tier, offer extended capabilities and longer context windows. See [Supported AI models in GitHub Copilot](/en/copilot/reference/ai-models/supported-models#models-with-extended-capabilities)
+
+| Model                                 | Release status | Category    | Tier    | Threshold (input tokens) | Input | Cached input | Output |
+| ------------------------------------- | -------------- | ----------- | ------- | ------------------------ | ----: | -----------: | -----: |
+|                                       |                |             |         |                          |       |              |        |
+| Gemini 3.5 Flash                      | GA             | Lightweight | Default | Not applicable           | $1.50 |        $0.15 |  $9.00 |
+|                                       |                |             |         |                          |       |              |        |
+| Gemini 3.6 Flash[^gemini-flash-promo] | GA             | Versatile   | Default | Not applicable           | $0.75 |       $0.075 |  $3.75 |
+|                                       |                |             |         |                          |       |              |        |
+| Gemini 3.7 Flash[^gemini-flash-promo] | GA             | Versatile   | Default | Not applicable           | $0.75 |       $0.075 |  $3.75 |
+|                                       |                |             |         |                          |       |              |        |
+| Gemini 3.8 Flash[^gemini-flash-promo] | GA             | Versatile   | Default | Not applicable           | $0.75 |       $0.075 |  $3.75 |
+|                                       |                |             |         |                          |       |              |        |
+
+### Fine-tuned (GitHub)
+
+| Model | Release status | Category | Input | Cached input | Output |
+| ----- | -------------- | -------- | ----: | -----------: | -----: |
+|       |                |          |       |              |        |
+
+### Microsoft
+
+| Model              | Release status | Category    | Input | Cached input | Output |
+| ------------------ | -------------- | ----------- | ----: | -----------: | -----: |
+|                    |                |             |       |              |        |
+| MAI-Code-1.1-Flash | GA             | Lightweight | $0.20 |        $0.02 |  $1.20 |
+|                    |                |             |       |              |        |
+
+### xAI
+
+> \[!NOTE] Models with a **Long context** tier, offer extended capabilities and longer context windows. See [Supported AI models in GitHub Copilot](/en/copilot/reference/ai-models/supported-models#models-with-extended-capabilities)
+
+| Model    | Release status | Category  | Tier         | Threshold (input tokens) | Input | Cached input | Output |
+| -------- | -------------- | --------- | ------------ | ------------------------ | ----: | -----------: | -----: |
+|          |                |           |              |                          |       |              |        |
+| Grok 4.5 | GA             | Versatile | Default      | ≤ 200K                   | $2.00 |        $0.50 |  $6.00 |
+|          |                |           |              |                          |       |              |        |
+| Grok 4.5 | GA             | Versatile | Long context | > 200K                   | $4.00 |        $1.00 | $12.00 |
+|          |                |           |              |                          |       |              |        |
+| Grok 4.6 | GA             | Versatile | Default      | ≤ 200K                   | $2.00 |        $0.50 |  $6.00 |
+|          |                |           |              |                          |       |              |        |
+| Grok 4.6 | GA             | Versatile | Long context | > 200K                   | $4.00 |        $1.00 | $12.00 |
+|          |                |           |              |                          |       |              |        |
+| Grok 4.7 | GA             | Versatile | Default      | ≤ 200K                   | $2.00 |        $0.50 |  $6.00 |
+|          |                |           |              |                          |       |              |        |
+| Grok 4.7 | GA             | Versatile | Long context | > 200K                   | $4.00 |        $1.00 | $12.00 |
+|          |                |           |              |                          |       |              |        |
+
+### Moonshot AI
+
+| Model          | Release status | Category  | Input | Cached input | Output |
+| -------------- | -------------- | --------- | ----: | -----------: | -----: |
+|                |                |           |       |              |        |
+| Kimi K2.7 Code | GA             | Versatile | $0.95 |        $0.19 |  $4.00 |
+|                |                |           |       |              |        |
+| Kimi K3        | GA             | Powerful  | $3.00 |        $0.30 | $15.00 |
+|                |                |           |       |              |        |
+
+## Code completions
+
+Code completions and next edit suggestions are not billed in AI credits. They remain unlimited for all paid Copilot plans and continue to use their existing counting mechanism.
+
+## Pricing and usage cost considerations for Copilot code review
+
+For most Copilot features, the model used for each interaction is visible to you, so you can reference the pricing tables above to estimate costs. Copilot code review is an exception—the model is selected automatically and is not disclosed, so per-token costs may vary between reviews.
+
+Each code review is billed in two ways: token consumption is billed in AI credits, and the agentic infrastructure that powers the review consumes GitHub Actions minutes.
+
+GitHub Actions minutes are attributed to the repository, and from there to the enterprise or cost center where applicable. AI credits are charged to the person who requests the review, or to the author of a pull request where a policy automatically triggers a review. If that person does not have a Copilot seat, usage is billed to the enterprise or cost center instead. For pull requests authored by Copilot cloud agent, usage is attributed first to the human co-author associated with the change. If the co-author cannot be billed, usage is billed directly to the organization. For pull requests authored by other bots, or when a bot requests the review, usage is also billed directly to the organization. These pull requests are eligible for agentic review.
+
+You can view your current GitHub Actions usage for Copilot code review in the following ways:
+
+* **GitHub Actions metrics**: Filter by the `copilot-pull-request-reviewer` workflow. See [Viewing GitHub Actions metrics for your organization](/en/organizations/collaborating-with-groups-in-organizations/viewing-github-actions-metrics-for-your-organization).
+* **Billing usage report**: Filter by `workflow_path` using the value `dynamic/agents/copilot-pull-request-reviewer`. See [Billing reports reference](/en/billing/reference/billing-reports).
+
+## Model multipliers for annual Copilot Pro and Copilot Pro+ subscribers
+
+Copilot Pro and Copilot Pro+ subscribers on **existing annual billing plans** using the **request-based billing** model have different model multipliers. See [Model multipliers for annual plans on request-based billing (legacy)](/en/copilot/reference/copilot-billing/request-based-billing-legacy/model-multipliers-for-annual-plans).
+
+[^gemini-flash-promo]: Gemini 3.6 Flash, Gemini 3.7 Flash, and Gemini 3.8 Flash are available at the promotional pricing of $0.75 per 1M input tokens, $0.075 per 1M cached input tokens, and $3.75 per 1M output tokens through December 31, 2026.
+</script>
+
+</body>
+</html>

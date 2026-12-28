@@ -1,0 +1,15 @@
+name = "copilot-hub"
+account_id = "24c687ddc4fff9d8d0065d1ed3926810"
+main = "src/worker/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+preview_urls = false
+minify = true
+upload_source_maps = false
+logpush = false
+
+[observability]
+enabled = false
+
+[assets]
+directory = "public"

@@ -1,6 +1,7 @@
 ### Custom ###
 
 code/.idea/*
+.wrangler/
 
 # Created by https://www.toptal.com/developers/gitignore/api/git,gpg,ssh,vim,linux,macos,dotenv,windows,java,node,rust,go,c,visualstudiocode,intellij+all,xcode
 # Edit at https://www.toptal.com/developers/gitignore?templates=git,gpg,ssh,vim,linux,macos,dotenv,windows,java,node,rust,go,c,visualstudiocode,intellij+all,xcode
