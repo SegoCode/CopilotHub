@@ -27,7 +27,7 @@ To initialize the repository:
 
 4. **Review the generated changes**:
 
-   - The workflow replaces all instances of `{reponame}` and `{username}` in all files with the actual repository name and username.
+   - The workflow replaces all instances of `CopilotHub` and `SegoCode` in all files with the actual repository name and username.
    - It removes the initializer workflow file (`initializer.yml`).
    - In `gitflow` mode, it creates `develop` if needed.
    - In `simple` mode, it removes the gitflow workflows and keeps only `greetings.yml` and `gitleaks.yml`.
@@ -60,7 +60,7 @@ We use a branching model inspired by Gitflow to manage our development process:
 Fork the repository to your own GitHub account and clone it to your local machine:
 
 ```
-git clone https://github.com/{username}/{reponame}.git
+git clone https://github.com/SegoCode/CopilotHub.git
 ```
 
 ### 2. Create a Feature Branch

@@ -1,4 +1,4 @@
-# {reponame}
+# CopilotHub
 
 <h3 align="center"><img src="media/demo.png"></h3>
 
@@ -10,15 +10,15 @@
 </p>
 
 ## About
-[![Top language](https://img.shields.io/github/languages/top/{username}/{reponame}?style=flat-square)](https://github.com/{username}/{reponame})
-[![Repository size](https://img.shields.io/github/repo-size/{username}/{reponame}?style=flat-square&label=repo%20size)](https://github.com/{username}/{reponame})
-[![Commit activity per year](https://img.shields.io/github/commit-activity/y/{username}/{reponame}?style=flat-square&label=commits)](https://github.com/{username}/{reponame}/graphs/commit-activity)
-[![GitHub downloads](https://img.shields.io/github/downloads/{username}/{reponame}/total?style=flat-square&label=downloads)](https://github.com/{username}/{reponame}/releases)
-[![AI: Mostly Human](https://img.shields.io/badge/AI-Mostly%20Human-007ec6?style=flat-square)](https://github.com/{username}/{reponame})
-[![AI: Lightly Assisted](https://img.shields.io/badge/AI-Lightly%20Assisted-007ec6?style=flat-square)](https://github.com/{username}/{reponame})
-[![AI: Highly assisted](https://img.shields.io/badge/AI-Highly%20Assisted-007ec6?style=flat-square)](https://github.com/{username}/{reponame})
-[![AI: Vibe Coding](https://img.shields.io/badge/AI-Vibe%20Coding-007ec6?style=flat-square)](https://github.com/{username}/{reponame})
-[![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm%20Noncommercial-blue?style=flat-square)](https://github.com/{username}/{reponame}/blob/main/LICENSE)
+[![Top language](https://img.shields.io/github/languages/top/SegoCode/CopilotHub?style=flat-square)](https://github.com/SegoCode/CopilotHub)
+[![Repository size](https://img.shields.io/github/repo-size/SegoCode/CopilotHub?style=flat-square&label=repo%20size)](https://github.com/SegoCode/CopilotHub)
+[![Commit activity per year](https://img.shields.io/github/commit-activity/y/SegoCode/CopilotHub?style=flat-square&label=commits)](https://github.com/SegoCode/CopilotHub/graphs/commit-activity)
+[![GitHub downloads](https://img.shields.io/github/downloads/SegoCode/CopilotHub/total?style=flat-square&label=downloads)](https://github.com/SegoCode/CopilotHub/releases)
+[![AI: Mostly Human](https://img.shields.io/badge/AI-Mostly%20Human-007ec6?style=flat-square)](https://github.com/SegoCode/CopilotHub)
+[![AI: Lightly Assisted](https://img.shields.io/badge/AI-Lightly%20Assisted-007ec6?style=flat-square)](https://github.com/SegoCode/CopilotHub)
+[![AI: Highly assisted](https://img.shields.io/badge/AI-Highly%20Assisted-007ec6?style=flat-square)](https://github.com/SegoCode/CopilotHub)
+[![AI: Vibe Coding](https://img.shields.io/badge/AI-Vibe%20Coding-007ec6?style=flat-square)](https://github.com/SegoCode/CopilotHub)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm%20Noncommercial-blue?style=flat-square)](https://github.com/SegoCode/CopilotHub/blob/main/LICENSE)
 [![Bitcoin BTC](https://img.shields.io/badge/buy_me_a_coffee-BTC-F7931A?style=flat-square&logo=bitcoin&logoColor=white)](https://github.com/SegoCode/SegoCode/discussions/2)
 
 
@@ -72,6 +72,6 @@ example.exe -done
 Provide a direct link to where users can download the application
 
 ---
-<p align="center"><a href="https://github.com/{username}/{reponame}/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo={username}/{reponame}" />
+<p align="center"><a href="https://github.com/SegoCode/CopilotHub/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=SegoCode/CopilotHub" />
 </a></p>
